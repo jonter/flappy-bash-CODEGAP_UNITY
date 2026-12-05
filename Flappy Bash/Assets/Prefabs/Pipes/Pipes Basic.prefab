@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2614953772296947331}
   - component: {fileID: 1653255322461268130}
   - component: {fileID: 3429539045326985017}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bottom Tube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5091,7 +5091,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.06971559, y: 0}
+  m_Offset: {x: 0.00610286, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -5102,7 +5102,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.7908533, y: 3.62}
+  m_Size: {x: 0.8645102, y: 3.62}
   m_EdgeRadius: 0
 --- !u!114 &7218053527658080567
 MonoBehaviour:
@@ -5127,7 +5127,7 @@ GameObject:
   - component: {fileID: 9037905620569255026}
   - component: {fileID: 9049876883708911864}
   - component: {fileID: 5134045124580725951}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Top Tube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5307,9 +5307,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   topTube: {fileID: 9037905620569255026}
   bottomTube: {fileID: 2614953772296947331}
-  animTime: 0.3
   offset: 2
-  hp: 2
   bashVFX: {fileID: 5622961440701543432}
 --- !u!114 &8067284495417934567
 MonoBehaviour:
@@ -5431,3 +5429,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0e2c4a71abdaa43855824295d7f62b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hp: 2
+  animTime: 0.3

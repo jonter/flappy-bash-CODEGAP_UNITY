@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 [SelectionBase]
 public class BirdMovement : MonoBehaviour
@@ -12,9 +13,13 @@ public class BirdMovement : MonoBehaviour
     [SerializeField] float speedX = 2;
 
     Transform graphics;
+    Collider2D col;
+
+    bool backtrack = false;
     // Start is called before the first frame update
     void Start()
     {
+        col = GetComponent<Collider2D>();
         graphics = transform.GetChild(0);
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = gravity;
@@ -25,6 +30,7 @@ public class BirdMovement : MonoBehaviour
     {
         rb.gravityScale = 0;
         rb.velocity = new Vector2();
+        transform.DOKill();
     }
 
     // Update is called once per frame
@@ -32,14 +38,35 @@ public class BirdMovement : MonoBehaviour
     {
 
         if (transform.position.y < minY) Jump();
-        RotateToVelocity();
+        if(backtrack == false)
+        {
+            RotateToVelocity();
+            CheckPipes();
+        }
+    }
+
+    void CheckPipes()
+    {
+        if (backtrack == true) return;
+        LayerMask layer = LayerMask.GetMask("Pipes");
+        bool isTouch = col.IsTouchingLayers(layer);
+        if (isTouch == false) return;
+
+        backtrack = true;
+        float rx = -speedX + Random.Range(0f, 0.3f);
+        float rj = jumpPower + Random.Range(0f, 1f);
+
+        rb.velocity = new Vector2(rx, rj);
+        Vector3 rot = new Vector3(0, 0, Random.Range(360f, 600f));
+        float animTime = Random.Range(0.6f, 0.8f);
+        transform.DORotate(rot, animTime, RotateMode.LocalAxisAdd);
     }
     
     void Jump()
     {
         float rx = speedX + Random.Range(-0.1f, 0.1f);
-        float rj = jumpPower + Random.Range(1f, -1f);
-
+        float rj = jumpPower + Random.Range(-1f, 1f);
+        backtrack = false;
         rb.velocity = new Vector2(rx, rj);
     }
 

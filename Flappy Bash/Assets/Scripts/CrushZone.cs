@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class CrushZone : MonoBehaviour
 {
     List<IDamagable> zoneObjects = new List<IDamagable>();
 
     bool action = false;
+    public event Action<int> OnSlam;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (action == true) return;
@@ -35,11 +37,12 @@ public class CrushZone : MonoBehaviour
     IEnumerator KillAllCoroutine(float t)
     {
         yield return new WaitForSeconds(t);
+        if (OnSlam != null) OnSlam(zoneObjects.Count);
         foreach (IDamagable el in zoneObjects)
             el.Kill();
         zoneObjects.Clear();
         action = false;
-        // вызвать событие, сколько птичек мы убили
+        
     }
 
 }
