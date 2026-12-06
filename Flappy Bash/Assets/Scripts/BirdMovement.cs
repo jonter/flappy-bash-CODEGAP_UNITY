@@ -16,6 +16,7 @@ public class BirdMovement : MonoBehaviour
     Collider2D col;
 
     bool backtrack = false;
+    float limitX;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +25,7 @@ public class BirdMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = gravity;
         minY = transform.position.y;
+        limitX = transform.position.x * -1;
     }
 
     private void OnDisable()
@@ -36,13 +38,23 @@ public class BirdMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        CheckLeave();
         if (transform.position.y < minY) Jump();
         if(backtrack == false)
         {
             RotateToVelocity();
             CheckPipes();
         }
+    }
+
+    void CheckLeave() // проверка птицы, не вылетела ли она за границы
+    {
+        if(transform.position.x > limitX)
+        {
+            FindAnyObjectByType<GameState>().DecreaseHp(transform.position);
+            Destroy(gameObject);
+        }
+
     }
 
     void CheckPipes()
