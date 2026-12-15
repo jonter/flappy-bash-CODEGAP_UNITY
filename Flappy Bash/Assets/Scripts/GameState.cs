@@ -11,6 +11,13 @@ public class GameState : MonoBehaviour
     public event Action OnGameOver;
     HeartDisplay heartDis;
     ExclaimMark mark;
+
+    public static GameState Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
     // Start is called before the first frame update
     void Start()
     {

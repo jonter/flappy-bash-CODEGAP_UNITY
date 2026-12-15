@@ -8,6 +8,7 @@ public class BirdSpawner : MonoBehaviour
     [SerializeField] float timeBetween = 0.5f;
     [SerializeField] float randomYMax = 3;
 
+ 
     // Start is called before the first frame update
     IEnumerator Start()
     {
@@ -34,5 +35,21 @@ public class BirdSpawner : MonoBehaviour
         clone.transform.rotation = transform.rotation;
     }
 
-    
+
+    private void OnEnable()
+    {
+        GameState.Instance.OnGameOver += DisableSpawner;
+    }
+
+    private void OnDisable()
+    {
+        GameState.Instance.OnGameOver -= DisableSpawner;
+    }
+
+    void DisableSpawner()
+    {
+        StopAllCoroutines();
+    }
+
+
 }

@@ -8,6 +8,8 @@ public class ScoreService : MonoBehaviour
     TMP_Text scoreText;
     int score = 0;
     CrushZone cz;
+
+    public int GetScore() { return score; }
     // Start is called before the first frame update
     void Start()
     {

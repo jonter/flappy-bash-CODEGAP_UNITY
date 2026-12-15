@@ -11,6 +11,21 @@ public class PipeInput : MonoBehaviour
         pm = GetComponent<PipeMover>();
     }
 
+    private void OnEnable()
+    {
+        GameState.Instance.OnGameOver += DisableInput;
+    }
+
+    private void OnDisable()
+    {
+        GameState.Instance.OnGameOver -= DisableInput;
+    }
+
+    void DisableInput()
+    {
+        enabled = false;
+    }
+
     // Update is called once per frame
     void Update()
     {
