@@ -10,17 +10,18 @@ public class Bone : MonoBehaviour
     IEnumerator Start()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        rb.velocity = Random.insideUnitCircle * 5;
+        rb.velocity = Random.insideUnitCircle * 15;
         rb.angularVelocity = Random.Range(-1000f, 1000f);
         yield return new WaitForSeconds(lifetime);
         transform.DOScale(0, 1);
         yield return new WaitForSeconds(1);
-        Destroy(gameObject);
+        BonePool.Instance.Return(gameObject);
     }
 
     private void OnDisable()
     {
         transform.DOKill();
+        transform.localScale = new Vector3(1, 1, 1);
     }
 
 

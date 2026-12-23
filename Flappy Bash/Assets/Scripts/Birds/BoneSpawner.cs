@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class BoneSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject bonePrefab;
     Pipe mainPipe;
     CrushZone cz;
     private void OnEnable()
@@ -26,7 +25,8 @@ public class BoneSpawner : MonoBehaviour
             int rand = Random.Range(0, 2);
             if(rand == 0)
             {
-                Instantiate(bonePrefab, mainPipe.transform.position, Quaternion.identity);
+                GameObject newBone = BonePool.Instance.Get();
+                newBone.transform.position = cz.transform.position;
             }
 
         }

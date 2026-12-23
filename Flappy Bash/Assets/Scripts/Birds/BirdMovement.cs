@@ -17,8 +17,8 @@ public class BirdMovement : MonoBehaviour
 
     bool backtrack = false;
     float limitX;
-    // Start is called before the first frame update
-    void Start()
+ 
+    private void OnEnable()
     {
         col = GetComponent<Collider2D>();
         graphics = transform.GetChild(0);

@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class BirdSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject[] birdPrefabs;
     [SerializeField] float timeBetween = 0.5f;
     [SerializeField] float randomYMax = 3;
 
@@ -28,11 +27,11 @@ public class BirdSpawner : MonoBehaviour
 
     void SpawnRandom()
     {
-        int r = Random.Range(0, birdPrefabs.Length);
-        GameObject clone = Instantiate(birdPrefabs[r]);
+        GameObject clone = BirdPool.Instance.Get();
         float ry = Random.Range(0f, randomYMax);
         clone.transform.position = transform.position + new Vector3(0, ry, 0);
         clone.transform.rotation = transform.rotation;
+        clone.SetActive(true);
     }
 
 

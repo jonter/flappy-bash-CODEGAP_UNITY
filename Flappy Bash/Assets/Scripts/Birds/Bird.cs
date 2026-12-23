@@ -5,8 +5,7 @@ using DG.Tweening;
 
 public class Bird : MonoBehaviour, IDamagable
 {
-    [SerializeField] ParticleSystem deathVFX;
-
+    [SerializeField] SpriteRenderer myBodySPR;
     public void Grab(float t)
     {
         GetComponent<BirdMovement>().enabled = false;
@@ -25,18 +24,16 @@ public class Bird : MonoBehaviour, IDamagable
     private void OnDisable()
     {
         transform.DOKill();
+        transform.localScale = new Vector3(1, 1, 1);
+        GetComponentInChildren<Animator>().speed = 1;
+        GetComponent<BirdMovement>().enabled = true;
     }
 
     public void Kill()
     {
-        deathVFX.transform.parent = null;
-        deathVFX.transform.localScale = new Vector3(1, 1, 1);
-        Color c = GetComponentInChildren<SpriteRenderer>().color;
-        var main = deathVFX.main;
-        main.startColor = c;
-        deathVFX.Play();
-        Destroy(deathVFX.gameObject, 2);
-        // сыграть эффект вылета перьев и заспаунить кости
-        Destroy(gameObject);
+        Color c = myBodySPR.color;
+        BirdDeathVFX.Instance.Play(transform.position, c);
+        BirdPool.Instance.Return(gameObject);
     }
 }
+
